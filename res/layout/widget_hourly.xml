@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <ImageView
+            android:id="@+id/widget_icon"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/w_partly_day"
+            android:contentDescription="@string/app_name" />
+
+        <TextView
+            android:id="@+id/widget_city"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Weather · Partly cloudy"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="14.5sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/widget_temp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="68°"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFeatureSettings="tnum" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <!-- Hour 0 -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/h0_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="68°" android:textColor="@color/widget_text_primary" android:textSize="13.5sp" android:fontFeatureSettings="tnum" />
+            <ImageView android:id="@+id/h0_icon" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:layout_marginBottom="2dp" android:src="@drawable/w_partly_day" android:contentDescription="@string/app_name" />
+            <TextView android:id="@+id/h0_pop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="@color/widget_precip" android:textSize="10.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/h0_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Now" android:textColor="@color/widget_text_secondary" android:textSize="11.5sp" />
+        </LinearLayout>
+        <!-- Hour 1 -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/h1_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="69°" android:textColor="@color/widget_text_primary" android:textSize="13.5sp" android:fontFeatureSettings="tnum" />
+            <ImageView android:id="@+id/h1_icon" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:layout_marginBottom="2dp" android:src="@drawable/w_partly_day" android:contentDescription="@string/app_name" />
+            <TextView android:id="@+id/h1_pop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="@color/widget_precip" android:textSize="10.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/h1_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2 PM" android:textColor="@color/widget_text_secondary" android:textSize="11.5sp" />
+        </LinearLayout>
+        <!-- Hour 2 -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/h2_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="70°" android:textColor="@color/widget_text_primary" android:textSize="13.5sp" android:fontFeatureSettings="tnum" />
+            <ImageView android:id="@+id/h2_icon" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:layout_marginBottom="2dp" android:src="@drawable/w_sun" android:contentDescription="@string/app_name" />
+            <TextView android:id="@+id/h2_pop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="@color/widget_precip" android:textSize="10.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/h2_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3 PM" android:textColor="@color/widget_text_secondary" android:textSize="11.5sp" />
+        </LinearLayout>
+        <!-- Hour 3 -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/h3_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="69°" android:textColor="@color/widget_text_primary" android:textSize="13.5sp" android:fontFeatureSettings="tnum" />
+            <ImageView android:id="@+id/h3_icon" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:layout_marginBottom="2dp" android:src="@drawable/w_sun" android:contentDescription="@string/app_name" />
+            <TextView android:id="@+id/h3_pop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="@color/widget_precip" android:textSize="10.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/h3_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4 PM" android:textColor="@color/widget_text_secondary" android:textSize="11.5sp" />
+        </LinearLayout>
+        <!-- Hour 4 -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+            <TextView android:id="@+id/h4_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="66°" android:textColor="@color/widget_text_primary" android:textSize="13.5sp" android:fontFeatureSettings="tnum" />
+            <ImageView android:id="@+id/h4_icon" android:layout_width="22dp" android:layout_height="22dp" android:layout_marginTop="4dp" android:layout_marginBottom="2dp" android:src="@drawable/w_cloud" android:contentDescription="@string/app_name" />
+            <TextView android:id="@+id/h4_pop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textColor="@color/widget_precip" android:textSize="10.5sp" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/h4_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="5 PM" android:textColor="@color/widget_text_secondary" android:textSize="11.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

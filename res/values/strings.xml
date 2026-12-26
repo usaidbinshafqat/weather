@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Weather</string>
+    <string name="widget_name">Weather &amp; Report</string>
+    <string name="widget_compact_name">Compact Weather</string>
+    <string name="widget_hourly_name">Hourly Forecast</string>
+    <string name="widget_daily_name">5-Day Forecast</string>
+    <string name="widget_glance_name">At a Glance Weather</string>
+</resources>

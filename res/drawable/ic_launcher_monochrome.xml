@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle sun peek behind cloud for Android 13+ Material You themed icons -->
+    <path
+        android:fillColor="#B3FFFFFF"
+        android:pathData="M62.5,31 A13.5,13.5 0,1 1,62.5 58 A13.5,13.5 0,1 1,62.5 31 Z" />
+
+    <!-- Solid cloud silhouette -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M35.5,73.5 L70.5,73.5 C76.6,73.5 81.5,68.6 81.5,62.5 C81.5,56.8 77.2,52.1 71.6,51.5 C69.6,44.4 63.1,39.2 55.3,39.2 C46.5,39.2 39.3,46.1 38.7,54.8 C33.2,55.6 29,60.3 29,66 C29,70.1 31.9,73.5 35.5,73.5 Z" />
+</vector>

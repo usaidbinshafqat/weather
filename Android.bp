@@ -1,0 +1,18 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Open-source Pixel-inspired Weather app with Dark Sky nowcasting, live radar,
+// weather haptics, and shared on-device Gemma briefings via LeapSummaries.
+android_app {
+    name: "LeapWeather",
+
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+
+    // Platform-signed so Android grants org.lineageos.leapsummaries.permission.MODEL
+    // and LeapWeather shares the ROM's already-downloaded offline model.
+    certificate: "platform",
+    sdk_version: "current",
+    system_ext_specific: true,
+}
