@@ -84,7 +84,7 @@ public final class WeatherParser {
             JSONArray isDays = hrObj.optJSONArray("is_day");
 
             if (times != null) {
-                int startIdx = findClosestHourIndex(times, currentEpoch, tz);
+                int startIdx = findCurrentIndex(times, currentEpoch, tz);
                 if (startIdx >= 0) {
                     if (dews != null && !dews.isNull(startIdx)) dewPointF = dews.optDouble(startIdx, dewPointF);
                     if (vis != null && !vis.isNull(startIdx)) {
@@ -193,19 +193,27 @@ public final class WeatherParser {
         if (min15 != null) {
             JSONArray mTimes = min15.optJSONArray("time");
             JSONArray mPrecip = min15.optJSONArray("precipitation");
+            JSONArray mSnow = min15.optJSONArray("snowfall");
             if (mTimes != null && mPrecip != null && mTimes.length() > 0) {
-                int start = findClosestBucketIndex(mTimes, currentEpoch, tz);
+                int start = findCurrentIndex(mTimes, currentEpoch, tz);
                 int count = Math.min(5, mTimes.length() - start);
                 if (count > 0) {
                     long[] epochs = new long[count];
                     double[] mm15 = new double[count];
+                    // What falls next decides the word, not what the sky does now
+                    Boolean snowNext = null;
                     for (int i = 0; i < count; i++) {
                         epochs[i] = parseIsoOrEpoch(mTimes.opt(start + i), tz, currentEpoch + i * 900L);
                         // Open-Meteo returns precipitation in inches when precipitation_unit=inch
                         mm15[i] = optDouble(mPrecip, start + i, 0.0) * 25.4;
+                        if (snowNext == null && mSnow != null && !mSnow.isNull(start + i)
+                                && mm15[i] * 4 >= RainNowcastEngine.THRESHOLD_MM_HR) {
+                            snowNext = mSnow.optDouble(start + i, 0.0) > 0;
+                        }
                     }
+                    boolean snow = snowNext != null ? snowNext : WmoWeather.isSnowCode(wmoCode);
                     List<MinutePoint> expanded = RainNowcastEngine.expandQuarterHourly(epochs, mm15, null);
-                    nowcast = RainNowcastEngine.analyze(expanded, WmoWeather.isSnowCode(wmoCode), false);
+                    nowcast = RainNowcastEngine.analyze(expanded, snow, false);
                 }
             }
         }
@@ -365,21 +373,8 @@ public final class WeatherParser {
         return 4;
     }
 
-    private static int findClosestHourIndex(JSONArray times, long currentEpoch, TimeZone tz) {
-        int best = 0;
-        long bestDiff = Long.MAX_VALUE;
-        for (int i = 0; i < times.length(); i++) {
-            long ep = parseIsoOrEpoch(times.opt(i), tz, 0L);
-            long diff = Math.abs(ep - currentEpoch);
-            if (diff < bestDiff) {
-                bestDiff = diff;
-                best = i;
-            }
-        }
-        return best;
-    }
-
-    private static int findClosestBucketIndex(JSONArray times, long currentEpoch, TimeZone tz) {
+    /** The last step that has begun, so the list doesn't skip ahead from half past. */
+    private static int findCurrentIndex(JSONArray times, long currentEpoch, TimeZone tz) {
         int best = 0;
         for (int i = 0; i < times.length(); i++) {
             long ep = parseIsoOrEpoch(times.opt(i), tz, 0L);

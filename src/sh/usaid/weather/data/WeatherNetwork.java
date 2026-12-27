@@ -32,7 +32,7 @@ import sh.usaid.weather.core.WeatherParser;
  */
 public final class WeatherNetwork {
 
-    private static final String USER_AGENT = "LeapWeather/1.0 (Android; open-source)";
+    private static final String USER_AGENT = "Weather/1.1 (Android; open-source)";
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 12_000;
 
@@ -62,7 +62,7 @@ public final class WeatherNetwork {
                 "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f"
                 + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,"
                 + "precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
-                + "&minutely_15=precipitation"
+                + "&minutely_15=precipitation,snowfall"
                 + "&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,apparent_temperature,"
                 + "precipitation_probability,precipitation,weather_code,pressure_msl,visibility,"
                 + "wind_speed_10m,uv_index,is_day"

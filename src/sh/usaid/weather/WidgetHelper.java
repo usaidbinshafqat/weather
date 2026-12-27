@@ -22,7 +22,7 @@ import sh.usaid.weather.data.WeatherNetwork;
 import sh.usaid.weather.data.WeatherRepository;
 
 /**
- * Shared helpers for all 5 LeapWeather home-screen widgets:
+ * Shared helpers for all 5 Weather home-screen widgets:
  * icon mapping, location resolution, direct-to-city launch PendingIntent,
  * background refresh on stale cache, and broadcast fan-out across all widget classes.
  */

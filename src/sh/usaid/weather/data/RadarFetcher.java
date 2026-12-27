@@ -30,8 +30,8 @@ import java.util.Locale;
  */
 public final class RadarFetcher {
 
-    private static final String TAG = "LeapRadar";
-    private static final String USER_AGENT = "LeapWeather/1.1 (Android; open-source)";
+    private static final String TAG = "WeatherRadar";
+    private static final String USER_AGENT = "Weather/1.1 (Android; open-source)";
     /** RainViewer free public radar tiles cap at zoom 7 (higher zooms over-zoom z=7). */
     public static final int MAX_RADAR_ZOOM = 7;
 

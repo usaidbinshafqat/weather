@@ -22,7 +22,7 @@ import sh.usaid.weather.core.WeatherModels.WeatherSnapshot;
  */
 public final class LocalAiBridge {
 
-    private static final String TAG = "LeapWeatherAI";
+    private static final String TAG = "WeatherAI";
     private static final Uri MODEL_PROVIDER = Uri.parse("content://org.lineageos.leapsummaries.model");
 
     private LocalAiBridge() {}

@@ -13,7 +13,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Asked for only from the notification settings, to follow the phone while traveling -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Signature-protected permission granted when built into the ROM with the platform key -->
     <uses-permission android:name="org.lineageos.leapsummaries.permission.MODEL" />
 
@@ -28,7 +32,7 @@
         android:roundIcon="@drawable/ic_weather_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.LeapWeather">
+        android:theme="@style/Theme.Weather">
 
         <activity
             android:name=".MainActivity"
@@ -61,6 +65,33 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:resizeableActivity="true" />
+
+        <!-- Exported so that the system's notification settings can open it -->
+        <activity
+            android:name=".NotificationSettingsActivity"
+            android:exported="true"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.NOTIFICATION_PREFERENCES" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".WeatherAlertJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name=".WeatherAlertReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <!-- 1. Weather & Report (4x2) -->
         <receiver

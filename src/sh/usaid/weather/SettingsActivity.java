@@ -128,6 +128,25 @@ public final class SettingsActivity extends Activity {
                 }));
         content.addView(unitCard);
 
+        // Rain, snow and morning notifications, on their own page
+        LinearLayout notifyCard = makeCard(cardBg);
+        TextView notifyTitle = new TextView(this);
+        notifyTitle.setText("Notifications");
+        notifyTitle.setTextColor(primary);
+        notifyTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp(15.5f));
+        notifyCard.addView(notifyTitle);
+        TextView notifySub = new TextView(this);
+        notifySub.setText("Rain, snow and the morning forecast");
+        notifySub.setTextColor(secondary);
+        notifySub.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp(12.5f));
+        notifySub.setPadding(0, dp(2), 0, 0);
+        notifyCard.addView(notifySub);
+        notifyCard.setOnClickListener(v -> {
+            haptics.playTick();
+            startActivity(new Intent(this, NotificationSettingsActivity.class));
+        });
+        content.addView(notifyCard);
+
         // 2. Text size card (instant live update across the whole app)
         LinearLayout textCard = makeCard(cardBg);
         TextView textTitle = new TextView(this);

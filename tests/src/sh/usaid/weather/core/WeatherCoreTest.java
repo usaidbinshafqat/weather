@@ -14,7 +14,7 @@ import sh.usaid.weather.core.WeatherModels.WeatherAlert;
 import sh.usaid.weather.core.WeatherModels.WeatherSnapshot;
 
 /**
- * Self-contained unit test suite for LeapWeather core logic (runnable on host JVM
+ * Self-contained unit test suite for Weather core logic (runnable on host JVM
  * with or without JUnit).
  */
 public final class WeatherCoreTest {
@@ -27,7 +27,7 @@ public final class WeatherCoreTest {
         testNwsAlertsAndGeocoding();
         testOpenMeteoAndPirateMerge();
         testBriefingPromptAndFallback();
-        System.out.println("ALL LeapWeather core tests PASSED (7/7)");
+        System.out.println("ALL Weather core tests PASSED (7/7)");
     }
 
     private static void testNowcastStartingAndStopping() {
@@ -122,6 +122,12 @@ public final class WeatherCoreTest {
         assertTrue(snap.daily.size() == 2, "2 daily rows");
         assertTrue(snap.hourly.size() == 2, "2 hourly rows");
         assertTrue(snap.nowcast.hasPrecipitation, "HRRR minutely_15 should detect rain");
+        assertTrue(!snap.nowcast.isSnow, "rain, not snow");
+
+        // Snow on its way while the sky is only cloudy
+        String snowy = om.replace("\"precipitation\":[0.0,0.03]}", "\"precipitation\":[0.0,0.03],\"snowfall\":[0.0,0.3]}");
+        snap = WeatherParser.parseOpenMeteo(snowy, aqi, null, null, 1798285200000L);
+        assertTrue(snap.nowcast.isSnow, "snow that starts later is called snow");
     }
 
     private static void testBriefingPromptAndFallback() throws Exception {

@@ -7,16 +7,12 @@ package sh.usaid.weather;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.location.Address;
-import android.location.Geocoder;
 import android.location.Location;
-import android.location.LocationManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -34,7 +30,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -60,6 +55,7 @@ public final class MainActivity extends Activity {
     public static final String EXTRA_OPEN_CURRENT = "open_current";
 
     private static final int REQ_LOCATION = 1001;
+    private static final int REQ_NOTIFICATIONS = 1002;
     private static final ExecutorService POOL = Executors.newCachedThreadPool();
 
     private WeatherRepository repo;
@@ -446,6 +442,7 @@ public final class MainActivity extends Activity {
             }, REQ_LOCATION);
         } else {
             resolveCurrentLocation();
+            WeatherAlerts.onAppOpened(this, REQ_NOTIFICATIONS);
         }
     }
 
@@ -456,48 +453,20 @@ public final class MainActivity extends Activity {
                 && results[0] == PackageManager.PERMISSION_GRANTED) {
             resolveCurrentLocation();
         }
+        if (requestCode == REQ_LOCATION) {
+            // Android shows one permission question at a time, so this one comes second
+            WeatherAlerts.onAppOpened(this, REQ_NOTIFICATIONS);
+        } else if (requestCode == REQ_NOTIFICATIONS) {
+            WeatherAlerts.sync(this);
+        }
     }
 
     private void resolveCurrentLocation() {
         POOL.execute(() -> {
             try {
-                LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
-                if (lm == null) return;
-                Location best = null;
-                for (String prov : lm.getProviders(true)) {
-                    try {
-                        Location l = lm.getLastKnownLocation(prov);
-                        if (l != null && (best == null || l.getTime() > best.getTime())) {
-                            best = l;
-                        }
-                    } catch (SecurityException ignored) {
-                    }
-                }
-                if (best == null) return;
-                double lat = best.getLatitude();
-                double lon = best.getLongitude();
-
-                String city = null;
-                try {
-                    Geocoder geo = new Geocoder(this, Locale.getDefault());
-                    List<Address> addrs = geo.getFromLocation(lat, lon, 1);
-                    if (addrs != null && !addrs.isEmpty()) {
-                        Address a = addrs.get(0);
-                        city = a.getLocality();
-                        if (city == null) city = a.getSubAdminArea();
-                        if (city == null) city = a.getAdminArea();
-                    }
-                } catch (Exception ignored) {
-                }
-                // About 1 km is enough for a forecast, so the exact place stays on the phone.
-                lat = Math.round(lat * 100) / 100.0;
-                lon = Math.round(lon * 100) / 100.0;
-                if (city == null || city.isEmpty()) {
-                    city = WeatherNetwork.reverseGeocodeCity(lat, lon);
-                }
-                if (city == null || city.isEmpty()) city = "Current location";
-
-                SavedLocation cur = new SavedLocation("current", city, "", "", lat, lon, "auto", true);
+                Location last = CurrentPlace.lastKnown(this);
+                if (last == null) return;
+                SavedLocation cur = CurrentPlace.describe(this, last);
                 repo.setCurrentLocation(cur);
                 fetchAndCache(cur, false);
             } catch (Exception ignored) {

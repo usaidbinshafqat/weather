@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build a standalone installable LeapWeather APK using only the Android SDK (zero Gradle/Maven needed).
-# Output: build/LeapWeather-1.0.0.apk
+# Build a standalone installable Weather APK using only the Android SDK (zero Gradle/Maven needed).
+# Output: build/Weather-1.1.2.apk
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -41,15 +41,15 @@ find "$OUT/classes" -name "*.class" > "$OUT/classes.txt"
 "$BUILD_TOOLS/zipalign" -f 4 "$OUT/unaligned.apk" "$OUT/aligned.apk"
 
 # 7. Sign with a reusable debug keystore so subsequent installs upgrade cleanly
-KEYSTORE="${LEAPWEATHER_KEYSTORE:-$HOME/.android/leapweather-debug.keystore}"
+KEYSTORE="${WEATHER_KEYSTORE:-$HOME/.android/weather-debug.keystore}"
 mkdir -p "$(dirname "$KEYSTORE")"
 if [[ ! -f "$KEYSTORE" ]]; then
   keytool -genkeypair -v -keystore "$KEYSTORE" -storepass android -alias androiddebugkey \
     -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=LeapWeather Debug,O=OpenSource,C=US" >/dev/null 2>&1
+    -dname "CN=Weather Debug,O=OpenSource,C=US" >/dev/null 2>&1
 fi
 
-APK="$OUT/LeapWeather-1.1.2.apk"
+APK="$OUT/Weather-1.1.2.apk"
 "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android \
   --key-pass pass:android --out "$APK" "$OUT/aligned.apk"
 

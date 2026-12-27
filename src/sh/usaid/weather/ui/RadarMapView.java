@@ -55,6 +55,8 @@ public final class RadarMapView extends View {
                     0f,      0f,      0f,      1f, 0f
             }));
 
+    private static final long RETRY_MS = 3_000L;
+
     private double centerLat = 47.6062;
     private double centerLon = -122.3321;
     private int zoom = 7;
@@ -305,7 +307,9 @@ public final class RadarMapView extends View {
             mainHandler.post(() -> {
                 inFlightBase.remove(key);
                 if (bmp == null) {
-                    retryAfterMs.put("b_" + key, SystemClock.uptimeMillis() + 3_000L);
+                    retryAfterMs.put("b_" + key, SystemClock.uptimeMillis() + RETRY_MS);
+                    // A map that stands still isn't drawn again by itself, so nothing would retry
+                    if (gen == baseGen.get()) postInvalidateDelayed(RETRY_MS);
                 } else if (gen == baseGen.get()) {
                     invalidate();
                 }
@@ -332,7 +336,9 @@ public final class RadarMapView extends View {
             mainHandler.post(() -> {
                 inFlightRadar.remove(key);
                 if (bmp == null) {
-                    retryAfterMs.put("r_" + key, SystemClock.uptimeMillis() + 3_000L);
+                    retryAfterMs.put("r_" + key, SystemClock.uptimeMillis() + RETRY_MS);
+                    // A map that stands still isn't drawn again by itself, so nothing would retry
+                    if (gen == radarGen.get()) postInvalidateDelayed(RETRY_MS);
                 } else if (gen == radarGen.get()) {
                     invalidate();
                 }
